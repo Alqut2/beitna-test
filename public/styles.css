@@ -1,0 +1,203 @@
+@font-face {
+  font-family: 'Cairo';
+  src: url('/fonts/cairo-arabic.woff2') format('woff2');
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+:root {
+  --pink: #ff4d6d;
+  --pink-deep: #d81b60;
+  --pink-soft: #ffe4e1;
+  --pink-bg: #fff0f5;
+  --pink-line: #ffb3c1;
+  --shadow: 0 10px 25px rgba(255, 77, 109, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--pink-bg);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(255, 179, 193, 0.35) 0, transparent 42%),
+    radial-gradient(circle at 88% 92%, rgba(255, 228, 225, 0.9) 0, transparent 45%);
+  font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+  color: #5a4042;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 0 10px;
+  overflow-x: hidden;
+}
+
+/* ---------- زينة خفيفة ---------- */
+.deco {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.deco .d {
+  position: absolute;
+  display: block;
+  opacity: 0.55;
+  animation: float 7s ease-in-out infinite;
+}
+
+.deco .d svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.d1 { top: 9%; right: 8%; animation-delay: 0s; }
+.d2 { top: 22%; left: 10%; animation-delay: 1.2s; }
+.d2 svg, .d5 svg { width: 15px; height: 15px; }
+.d3 { top: 58%; right: 6%; animation-delay: 2.1s; }
+.d3 svg, .d6 svg { width: 16px; height: 16px; }
+.d4 { top: 74%; left: 8%; animation-delay: 0.7s; }
+.d5 { bottom: 12%; right: 18%; animation-delay: 1.8s; }
+.d6 { top: 42%; left: 4%; animation-delay: 2.6s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-9px) scale(1.08); }
+}
+
+/* ---------- الهيدر ---------- */
+header {
+  position: relative;
+  z-index: 1;
+  margin-top: 5vh;
+  padding: 0 20px;
+}
+
+.seal {
+  width: 74px;
+  height: 74px;
+  display: block;
+  margin: 0 auto 10px;
+  opacity: 0.95;
+  filter: drop-shadow(0 6px 12px rgba(216, 27, 96, 0.15));
+}
+
+.logo {
+  font-size: 2.7rem;
+  font-weight: 900;
+  color: var(--pink);
+  letter-spacing: 0;
+  line-height: 1.15;
+  text-shadow: 0 4px 12px rgba(255, 77, 109, 0.22);
+}
+
+.tagline {
+  margin-top: 8px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #ff8fa3;
+  line-height: 1.7;
+}
+
+/* ---------- الكروت ---------- */
+main {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 460px;
+  padding: 0 16px;
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid rgba(255, 179, 193, 0.55);
+  border-radius: 22px;
+  padding: 16px 16px;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:active {
+  transform: scale(0.98);
+  box-shadow: 0 5px 14px rgba(255, 77, 109, 0.18);
+}
+
+.icon {
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+}
+
+.icon svg {
+  width: 30px;
+  height: 30px;
+  display: block;
+}
+
+.icon.cake { background: linear-gradient(160deg, #ffe9ec, #ffd3dd); }
+.icon.game { background: linear-gradient(160deg, #fff1d6, #ffe0b8); }
+.icon.permit { background: linear-gradient(160deg, #e7f0ff, #d7e4ff); }
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1 1 auto;
+  text-align: right;
+}
+
+.title {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--pink-deep);
+}
+
+.desc {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #a17c82;
+  line-height: 1.6;
+}
+
+.chev {
+  flex: 0 0 auto;
+  font-size: 1.5rem;
+  color: var(--pink-line);
+  font-weight: 700;
+  transform: translateY(-1px);
+}
+
+/* ---------- الفوتر ---------- */
+footer {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding-top: 34px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #ffa6b6;
+}
