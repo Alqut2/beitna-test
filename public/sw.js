@@ -1,5 +1,5 @@
 // بيتنا — كاش بسيط عشان الصفحة تفتح من الأيقونة حتى لو النت ضعيف
-const CACHE = 'beitna-v1';
+const CACHE = 'beitna-v2';
 const ASSETS = [
   '/',
   '/styles.css',
